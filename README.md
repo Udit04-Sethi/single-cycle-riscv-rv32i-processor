@@ -1,99 +1,95 @@
 
-# 🔌 Parameterized Full-Duplex SPI Master Controller
+# 💻 Single-Cycle RISC-V RV32I Processor
 
-**Verilog HDL | Intel Quartus Prime | e-Yantra 2026–27**
+**Verilog HDL | Intel Quartus Prime | e-Yantra 2026**
 
 ## 📖 About the Project
 
-This project is based on the implementation of an SPI (Serial Peripheral Interface) Master Controller using Verilog HDL.
+This project was part of the e-Yantra competition, where we were provided with a basic Single-Cycle RISC-V CPU (boilerplate) that already supported a few instructions.
 
-The main objective was to understand how SPI communication works and implement a controller capable of transmitting and receiving data simultaneously (Full-Duplex Communication).
+Our task was to understand the existing processor design, study how different instructions were executed, and extend its functionality by adding support for additional instructions from the RV32I instruction set.
 
-The design uses a Finite State Machine (FSM) to control the communication process, along with a clock divider, shift registers and counters to manage data transfer.
+This involved modifying the existing Verilog modules and working with instruction decoding, control logic, ALU operations and the processor datapath.
 
-## ⚡ Features
+## 🎯 What I Worked On
 
-- Full-duplex serial communication using MOSI and MISO.
-- FSM-based design with IDLE and TRANSFER states.
-- Programmable SPI clock generation using a clock divider.
-- Configurable clock polarity (CPOL).
-- Parameterized data word length.
-- Active-low Chip Select (CS) control.
-- Busy signal and transfer completion detection.
-- Asynchronous active-low reset.
+- Studied the provided CPU architecture and existing Verilog code.
+- Understood the working of the instruction decoder and control unit.
+- Added support for additional RV32I instructions.
+- Modified instruction decoding and control logic.
+- Worked on ALU operations and datapath integration.
+- Extended the functionality of the existing processor.
 
-## 🏗️ How It Works
+## ⚙️ Instruction Categories
 
-The controller mainly consists of the following blocks:
+The project involved extending instruction support across the following categories:
 
-1. **FSM:** Controls the overall communication process through IDLE and TRANSFER states.
-2. **Clock Divider:** Generates the SPI clock from the 50 MHz input clock.
-3. **Transmitter:** Loads parallel data and sends it serially through MOSI.
-4. **Receiver:** Receives serial data through MISO and stores it in a parallel register.
-5. **Bit Counter:** Keeps track of the number of bits transferred.
-
-## ⚙️ Default Configuration
-
-| Parameter | Value |
+| Type | Function |
 |---|---|
-| System Clock | 50 MHz |
-| SPI Clock | 1 MHz |
-| Word Length | 8 bits |
-| CPOL | 0 |
-| HALF_PERIOD | 25 |
+| R-Type | Register-based arithmetic and logical operations |
+| I-Type | Immediate-based operations |
+| Load | Reading data from memory |
+| Store | Writing data to memory |
+| Branch | Conditional branching |
 
-The SPI clock frequency is calculated as:
+*The exact instructions implemented depend on the final Verilog modules.*
 
-\[
-f_{SCLK} = \frac{f_{SYS}}{2 \times HALF\_PERIOD}
-\]
+## 🏗️ Basic Processor Architecture
 
-**Note:** CPHA and LSB_FIRST are declared in the code but their configurable functionality is not implemented yet. The current implementation uses MSB-first data ordering.
+A single-cycle processor generally consists of these major components:
 
-## 🔌 Main Signals
+1. **Program Counter (PC):** Holds the address of the current instruction.
+2. **Instruction Decoder:** Identifies the instruction and its fields.
+3. **Control Unit:** Generates the required control signals.
+4. **Register File:** Stores and provides operand values.
+5. **ALU:** Performs arithmetic and logical operations.
+6. **Immediate Generator:** Extracts immediate values from instructions.
+7. **Memory:** Handles load and store operations.
+8. **Datapath:** Connects all the components for instruction execution.
 
-| Signal | Purpose |
-|---|---|
-| clk_50MHz | System clock |
-| rst_n | Active-low reset |
-| start | Starts communication |
-| tx_data | Data to be transmitted |
-| mosi_output | Serial data output |
-| miso_input | Serial data input |
-| sclk_out | SPI clock |
-| cs_out | Slave selection |
-| rx_data | Received data |
-| busy | Transfer status |
+## 🔄 How I Approached the Project
 
-## 🛠️ Tools Used
+1. Started by understanding the provided CPU boilerplate.
+2. Studied the existing supported instructions.
+3. Analyzed the changes required to implement additional instructions.
+4. Modified the necessary Verilog modules.
+5. Integrated the new instruction logic with the existing processor.
+6. Checked the functionality using the available development and testing setup.
+
+## 🛠️ Tools & Technologies
 
 - Verilog HDL
 - Intel Quartus Prime
+- RISC-V RV32I
+- Digital Logic Design
+- Computer Architecture
 - RTL Design
-- Digital Electronics
 
-## 📂 Project Files
+## 📂 Project Structure
 
 ```text
-SPI-Master-Controller/
+RISC-V-Processor/
 │
-├── t2a_spi.v
+├── src/
+│   └── Verilog source modules
+│
 ├── testbench/
-│   └── tb_spi.v
+│   └── Simulation files
+│
 └── README.md
 ```
 
 ## 🌱 Future Improvements
 
-- Implement all four SPI modes.
-- Add configurable MSB-first and LSB-first transmission.
-- Perform simulation using different test cases.
-- Test the design on FPGA hardware.
+- Add support for more RV32I instructions.
+- Develop individual testbenches for different instructions.
+- Perform detailed simulation and waveform analysis.
+- Explore FPGA implementation and testing.
 
 ## 👨‍💻 About
 
 **Udit Sethi**  
 National Institute of Technology, Rourkela
 
-Developed as part of the e-Yantra Logic Quest 2026–27 competition.
+Developed as part of the e-Yantra competition.
 
